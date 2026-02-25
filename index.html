@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>异地特色菜图片生成器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <h1 class="hero-title">异地特色菜图片生成器</h1>
+        <p class="hero-subtitle">
+          输入特色菜名称，AI 将为你生成可配 tab 或特色菜大图配置标准的图
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="left-column">
+          <div class="card step-card">
+            <div class="card-header">
+              <span class="step-index">1.</span>
+              <span class="step-title">输入特色菜名称生图</span>
+            </div>
+
+            <div class="search-row">
+              <input
+                id="dish-name-input"
+                class="search-input"
+                type="text"
+                placeholder="请输入特色菜名称"
+              />
+              <button id="generate-btn" class="search-btn" aria-label="开始生成">
+                <span class="search-icon"></span>
+              </button>
+            </div>
+
+            <p class="hint-text">例如 白果炖鸡 青城老腊肉</p>
+
+            <div class="radio-row">
+              <label class="radio-option">
+                <input type="radio" name="sizeType" value="tab" checked />
+                <span class="radio-mark"></span>
+                <span class="radio-label">能适配顶部 tab 的图</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="sizeType" value="big" />
+                <span class="radio-mark"></span>
+                <span class="radio-label">特色菜大图</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card upload-card">
+            <div class="card-header">
+              <span class="step-index">2.</span>
+              <span class="step-title">上传已有图拓图</span>
+            </div>
+
+            <div class="upload-area">
+              <input type="file" id="image-input" accept="image/jpeg,image/png" hidden />
+              <div class="upload-box" id="upload-box">
+                <div class="upload-plus">+</div>
+                <div class="upload-label">上传图像</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="right-column">
+          <div class="card result-card">
+            <div class="card-header result-header">
+              <span class="step-title">生成结果</span>
+            </div>
+
+            <div class="result-image-wrapper-outer">
+              <div id="result-area" class="result-area"></div>
+            </div>
+
+            <div class="status-list">
+              <div id="status-info" class="status-bar status-info" aria-live="polite">
+                <span class="status-icon">i</span>
+                <span class="status-text">正在生成图片，一般需要 1 分钟左右，请耐心等待</span>
+              </div>
+              <div id="status-error" class="status-bar status-error" aria-live="polite">
+                <span class="status-icon">!</span>
+                <span class="status-text">这是一条错误信息，参考具体情况提示</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+
